@@ -162,3 +162,31 @@ All data lives in the installed PWA's IndexedDB on the phone. There is no server
    show actual spending on the Home Screen.
 
 Best fit: build option 2 together with the push reminders, if ever.
+
+## Idea: Custom real-life card designs (tried 2026-12-16, scrapped for now)
+
+Built and then shelved: a "Custom design" swatch opened a slide-up drawer of 13
+ChatGPT-made real-card designs (Maybank, Bank Islam Be U, CIMB, Public Bank, RHB,
+GXBank, Amex Platinum/Gold, Ryt, TNG + special editions), each with front and back art.
+The full working version is on the local branch `custom-cards-experiment` (commit
+019cbea, v3.6.0 there).
+
+### Why it was scrapped
+
+- Photo-real art (metal, glossy light, painted scenes) clashed with BajetBro's flat,
+  thick-outline, offset-shadow look and its fonts/colours.
+- Branding twice: the art's own bank logo plus the app's icon and name.
+- The app's numbers on top of busy art needed scrims, text shadows and frosted tags
+  just to stay readable, which looked messy.
+
+### If we try again
+
+1. Draw the cards in BajetBro's own style: flat colours, thick outlines, simple
+   bank-colour motifs, inspired by the real cards rather than photo-real.
+2. Or keep art and numbers apart, Apple Wallet style: the art as a clean band on the
+   card, with the balance in the normal app panel below, never on top of the art.
+
+Reusable from the branch: CustomCardDrawer.svelte (slide-up drawer, fits ~16 cards
+on a 390x844 phone), the `custom`/`backBg` design plumbing in constants.js and
+BankCard.svelte, and the ChatGPT layout rule (all card furniture in a right-hand
+column, left side clean; short signature strip on the right of the back).
