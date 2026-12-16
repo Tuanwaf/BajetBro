@@ -217,7 +217,7 @@
             <div class="bank-name">{b.bank.name}</div>
             <div class="bank-tag">{bankTag(b)}</div>
           </div>
-          <div class="bank-brand">BAJETBRO</div>
+          {#if !design.picture}<div class="bank-brand">BAJETBRO</div>{/if}
         </div>
         <div class="stack-detail">
           <div class="bank-balance-lbl">Balance</div>

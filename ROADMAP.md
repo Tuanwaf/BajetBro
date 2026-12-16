@@ -165,6 +165,9 @@ Best fit: build option 2 together with the push reminders, if ever.
 
 ## Idea: Custom real-life card designs (tried 2026-12-16, scrapped for now)
 
+Update: shipped instead in v3.6.0 as 17 anime-style picture designs (no real logos or
+chips) in the same slide-up Custom drawer, following option 1/2 below.
+
 Built and then shelved: a "Custom design" swatch opened a slide-up drawer of 13
 ChatGPT-made real-card designs (Maybank, Bank Islam Be U, CIMB, Public Bank, RHB,
 GXBank, Amex Platinum/Gold, Ryt, TNG + special editions), each with front and back art.

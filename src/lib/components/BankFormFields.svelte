@@ -5,10 +5,11 @@
   // markup instead of two drifting copies. The caller owns the surrounding
   // chrome (sheet header, Save/Delete buttons, or the onboarding step's own
   // Next button) and just binds these fields.
-  import { GOAL_COLORS, BANK_ICONS, BANK_LOGOS, CARD_DESIGNS, getCardDesign, cardBorderColor, bankTypeLabel } from '../constants.js';
+  import { GOAL_COLORS, BANK_ICONS, BANK_LOGOS, CARD_DESIGNS, PICTURE_CARD_DESIGNS, getCardDesign, cardBorderColor, bankTypeLabel } from '../constants.js';
   import { fmt } from '../format.js';
   import BankIcon from './BankIcon.svelte';
   import CardPattern from './CardPattern.svelte';
+  import CustomCardDrawer from './CustomCardDrawer.svelte';
 
   let {
     name = $bindable(''),
@@ -38,10 +39,12 @@
   let previewTag = $derived(isMain ? 'Main bank' : bankTypeLabel(type));
   let previewDesign = $derived(getCardDesign(design));
   let previewBorderColor = $derived(cardBorderColor({ color, design }));
+  let customOpen = $state(false);
 </script>
 
 <div
   class="preview-card"
+  class:picture={previewDesign.picture}
   style="border-color:{previewBorderColor}; box-shadow:5px 5px 0 {previewBorderColor}; background:{previewDesign.bg}; --card-fg:{previewDesign.fg}; --card-dim:{previewDesign.dim};"
 >
   <CardPattern kind={previewDesign.pattern} color={previewDesign.patternColor} opacity={previewDesign.patternOpacity} />
@@ -51,7 +54,7 @@
       <div class="bank-name">{name.trim() || 'New bank'}</div>
       <div class="bank-tag">{previewTag}</div>
     </div>
-    <div class="bank-brand">BAJETBRO</div>
+    {#if !previewDesign.picture}<div class="bank-brand">BAJETBRO</div>{/if}
   </div>
   <div class="preview-detail">
     <div class="bank-balance-lbl">Balance</div>
@@ -71,6 +74,12 @@
 
 <div class="field-lbl">Card design</div>
 <div class="chip-scroll">
+  {#if PICTURE_CARD_DESIGNS.length}
+    <button class="design-swatch" class:selected={previewDesign.picture} onclick={() => (customOpen = true)}>
+      <span class="design-preview custom-swatch"><span class="custom-plus">+</span></span>
+      <span class="design-label">Custom</span>
+    </button>
+  {/if}
   {#each CARD_DESIGNS as d}
     <button class="design-swatch" class:selected={design === d.key} onclick={() => (design = d.key)}>
       <span class="design-preview" style="background:{d.bg};">
@@ -80,6 +89,13 @@
     </button>
   {/each}
 </div>
+
+<CustomCardDrawer
+  open={customOpen}
+  current={design}
+  onPick={(key) => { design = key; customOpen = false; }}
+  onClose={() => (customOpen = false)}
+/>
 
 {#if design === 'classic'}
   <div class="field-lbl">Color</div>
@@ -192,6 +208,14 @@
     z-index: 0;
   }
   .design-swatch.selected .design-preview { outline: 2.5px solid var(--stroke-2); outline-offset: 2px; }
+  /* The "Custom" entry, first in the row: always the same rainbow "+" tile
+     (even once a picture design is picked) so it reads as a button that
+     opens the drawer, not as one more design. */
+  .custom-swatch {
+    background: conic-gradient(from 200deg, #ff8a5c, #ffcf4d, #2a7a52, #1f7fae, #7b3fe4, #ff8a5c);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .custom-plus { color: #fff; font-size: 20px; font-weight: 800; line-height: 1; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
   .design-label { font-size: 9.5px; font-weight: 600; color: var(--dim); text-align: center; }
 
   /* Live preview of the card as it'll actually render (ManageBanksSheet's

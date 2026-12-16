@@ -113,8 +113,55 @@ export const CARD_DESIGNS = [
   },
 ];
 
+// Picture designs -- same rules as the geometric ones above (one base
+// colour, matching accent, white text on dark / dark text on light), but a
+// flat outlined illustration (src/assets/card-art/<key>.webp) replaces the
+// line-art motif. The base colour also fades over the art's left side so the
+// balance always sits on a calm, flat area. Same art on front and back.
+const CARD_ART = import.meta.glob('../assets/card-art/*.webp', { eager: true, query: '?url', import: 'default' });
+const DARK_TEXT = { fg: '#16130e', dim: 'rgba(22,19,14,0.62)' };
+const LIGHT_TEXT = { fg: '#ffffff', dim: 'rgba(255,255,255,0.7)' };
+const PICTURE_DESIGNS = [
+  { key: 'kl-night', label: 'KL Night', base: '#1c2140', accent: '#141830', ...LIGHT_TEXT },
+  { key: 'drift', label: 'Drift', base: '#1f1f24', accent: '#141417', ...LIGHT_TEXT },
+  { key: 'anime', label: 'Anime', base: '#2a1f45', accent: '#1c1430', ...LIGHT_TEXT },
+  { key: 'harimau', label: 'Harimau', base: '#ffcf33', accent: '#c9970a', ...DARK_TEXT },
+  { key: 'kampung', label: 'Kampung', base: '#f6e3c0', accent: '#c98a3e', ...DARK_TEXT },
+  { key: 'monster', label: 'Monster', base: '#bfe8d8', accent: '#3f9b7a', ...DARK_TEXT },
+  { key: 'mecha', label: 'Mecha', base: '#141a2b', accent: '#0c1020', ...LIGHT_TEXT },
+  { key: 'shrine', label: 'Shrine', base: '#2b1418', accent: '#1c0b0e', ...LIGHT_TEXT },
+  { key: 'penang', label: 'Penang', base: '#1b2b2e', accent: '#10191b', ...LIGHT_TEXT },
+  { key: 'superbike', label: 'Superbike', base: '#171c24', accent: '#0d1016', ...LIGHT_TEXT },
+  { key: 'naga', label: 'Naga', base: '#13261f', accent: '#0a1612', ...LIGHT_TEXT },
+  { key: 'galaxy', label: 'Galaxy', base: '#0f1226', accent: '#080a18', ...LIGHT_TEXT },
+  { key: 'langkawi', label: 'Langkawi', base: '#bfe3f2', accent: '#3d8fb3', ...DARK_TEXT },
+  { key: 'cameron', label: 'Cameron', base: '#dcefc4', accent: '#6a9a3e', ...DARK_TEXT },
+  { key: 'sakura', label: 'Sakura', base: '#f8d7e0', accent: '#d36b8c', ...DARK_TEXT },
+  { key: 'kucing', label: 'Kucing', base: '#f9dcc4', accent: '#d18a4f', ...DARK_TEXT },
+  { key: 'raya', label: 'Raya', base: '#f3e0b0', accent: '#b98a2a', ...DARK_TEXT },
+];
+// Shown in the slide-up "Custom design" drawer (CustomCardDrawer.svelte),
+// not the swatch row.
+export const PICTURE_CARD_DESIGNS = [];
+for (const d of PICTURE_DESIGNS) {
+  const url = CARD_ART[`../assets/card-art/${d.key}.webp`];
+  if (!url) continue;
+  PICTURE_CARD_DESIGNS.push({
+    ...d,
+    art: url,
+    // Anchored right; the art's own left side already fades to the base
+    // colour. The two gradients keep a calm strip of base colour under the
+    // balance (left) and under the Income/Spending row (bottom edge).
+    bg: `linear-gradient(0deg, ${d.base}f2 0%, ${d.base}b3 22%, transparent 42%), linear-gradient(90deg, ${d.base} 22%, transparent 48%), url("${url}") right center / cover no-repeat, ${d.base}`,
+    pattern: 'none',
+    picture: true,
+  });
+}
+
 export function getCardDesign(key) {
-  return CARD_DESIGNS.find((d) => d.key === key) ?? CARD_DESIGNS[0];
+  return CARD_DESIGNS.find((d) => d.key === key)
+    ?? PICTURE_CARD_DESIGNS.find((d) => d.key === key)
+    ?? CARD_DESIGNS[0];
 }
 
 // Only "classic" (the plain light look) can take a custom border/shadow

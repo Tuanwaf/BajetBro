@@ -29,7 +29,9 @@
 </script>
 
 <svg class="card-pattern" aria-hidden="true">
-  {#if kind === 'stars'}
+  {#if kind === 'none'}
+    <!-- Picture designs: the art is the whole look. -->
+  {:else if kind === 'stars'}
     <!-- Midnight: a scatter of small stars plus a moon ring in the corner. -->
     <circle cx="92%" cy="-6%" r="26%" fill="none" stroke={color} stroke-width="1.2" opacity={opacity * 1.6} />
     <circle cx="18%" cy="18%" r="2" fill={color} opacity={opacity * 1.4} />

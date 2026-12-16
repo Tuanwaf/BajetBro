@@ -289,7 +289,7 @@
                   <div class="bank-name">{focusedEntry.bank.name}</div>
                   <div class="bank-tag">{bankTag(focusedEntry)}</div>
                 </div>
-                <div class="bank-brand">BAJETBRO</div>
+                {#if !focusedDesign.picture}<div class="bank-brand">BAJETBRO</div>{/if}
               </div>
               <div class="stack-detail">
                 <div class="bank-balance-lbl">Balance</div>
@@ -359,7 +359,7 @@
                   <div class="bank-name">{entry.bank.name}</div>
                   <div class="bank-tag">{bankTag(entry)}</div>
                 </div>
-                <div class="bank-brand">BAJETBRO</div>
+                {#if !design.picture}<div class="bank-brand">BAJETBRO</div>{/if}
               </div>
               <div class="stack-detail">
                 <div class="bank-balance-lbl">Balance</div>

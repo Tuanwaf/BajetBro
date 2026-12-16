@@ -32,6 +32,7 @@
   <div class="flip-inner" class:flipped>
     <div
       class="bank-card face front"
+      class:picture={design.picture}
       style="border-color:{borderColor}; box-shadow:5px 5px 0 {borderColor}; background:{design.bg}; --card-fg:{design.fg}; --card-dim:{design.dim};"
     >
       <CardPattern kind={design.pattern} color={design.patternColor} opacity={design.patternOpacity} />
@@ -43,7 +44,7 @@
             <div class="bank-tag">{isMain ? 'Main bank' : bankTypeLabel(bank.type)}</div>
           </div>
         </div>
-        <div class="bank-brand">BAJETBRO</div>
+        {#if !design.picture}<div class="bank-brand">BAJETBRO</div>{/if}
       </div>
 
       <div class="bank-balance-row">
@@ -77,6 +78,7 @@
 
     <div
       class="bank-card face back"
+      class:picture={design.picture}
       style="border-color:{borderColor}; box-shadow:5px 5px 0 {borderColor}; background:{design.bg}; --card-fg:{design.fg}; --card-dim:{design.dim};"
     >
       <CardPattern kind={design.pattern} color={design.patternColor} opacity={design.patternOpacity} />
@@ -88,7 +90,7 @@
             <div class="bank-tag">{isMain ? 'Main bank' : bankTypeLabel(bank.type)}</div>
           </div>
         </div>
-        <div class="bank-brand">BAJETBRO</div>
+        {#if !design.picture}<div class="bank-brand">BAJETBRO</div>{/if}
       </div>
 
       <div class="bank-balance-row">
