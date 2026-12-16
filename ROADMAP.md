@@ -135,3 +135,30 @@ notifications first) and requires iOS 27+ on iPhone.
 
 If it is ever built, a prefilled entry must still be confirmed with a Save tap, which
 also keeps the streak rule ("a day counts when an entry is saved") meaningful.
+
+## Idea: Home Screen widget (noted 2026-12-16, not planned)
+
+Claude's iOS/Android app can now build custom Home Screen widgets (beta, Pro/Max/Ultra,
+iOS 26.4+, announced 2026-12-14). A widget can read a connected app, a website you
+approve, Claude itself, or values typed into the widget. It refreshes every 15-60 min
+and is limited to 30 Claude queries per widget per day.
+
+### Why it can't show BajetBro data today
+
+All data lives in the installed PWA's IndexedDB on the phone. There is no server
+(GitHub Pages only hosts the app's files), so a widget has nothing to read.
+
+### Options
+
+1. **Separate tracker in the Claude widget**: its own tap-to-count streak. It doesn't
+   know what was logged in BajetBro, so it means keeping a second record. Not worth it.
+2. **Streak widget via the planned Cloudflare Worker** (same Worker as the push
+   reminders): BajetBro sends only {streak number, logged today?}, never spending. The
+   Worker serves it on a private random URL, and the Claude widget reads that URL
+   ("🔥 127 days · not logged yet today"). Good personal add-on. Limits: viewer needs
+   a paid Claude plan, it isn't real-time, and the URL must stay private.
+3. **Real BajetBro widget for every user**: needs a native wrapper (Capacitor + iOS
+   WidgetKit, Apple developer account), i.e. route C above. It's the only safe way to
+   show actual spending on the Home Screen.
+
+Best fit: build option 2 together with the push reminders, if ever.
